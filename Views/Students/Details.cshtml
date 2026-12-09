@@ -1,0 +1,27 @@
+@model Student
+@{
+    ViewData["Title"] = "Студент туралы";
+}
+
+<h1>@Model.FullName</h1>
+
+<div class="row">
+    <div class="col-md-3">
+        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+        {
+            <img src="~/uploads/@Model.PhotoPath" alt="Сурет" class="img-fluid rounded" />
+        }
+    </div>
+    <div class="col-md-9">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Major)</dt>
+            <dd class="col-sm-9">@Model.Major</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Course)</dt>
+            <dd class="col-sm-9">@Model.Course</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Email)</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-outline-secondary">Тізімге оралу</a>

@@ -1,0 +1,21 @@
+@model Student
+@{
+    ViewData["Title"] = "Студентті өзгерту";
+}
+
+<h1>Студентті өзгерту</h1>
+
+@if (!string.IsNullOrEmpty(Model.PhotoPath))
+{
+    <p><img src="~/uploads/@Model.PhotoPath" alt="Сурет" width="96" height="96" class="rounded" /></p>
+}
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="col-md-6">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-warning">Сақтау</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Болдырмау</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

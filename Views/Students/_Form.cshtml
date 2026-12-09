@@ -1,0 +1,33 @@
+@model Student
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="FullName" class="form-label"></label>
+    <input asp-for="FullName" class="form-control" />
+    <span asp-validation-for="FullName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Major" class="form-label"></label>
+    <input asp-for="Major" class="form-control" />
+    <span asp-validation-for="Major" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Course" class="form-label"></label>
+    <input asp-for="Course" class="form-control" />
+    <span asp-validation-for="Course" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label for="photo" class="form-label">Сурет (JPEG немесе PNG, ең көбі 2 МБ)</label>
+    <input type="file" id="photo" name="photo" class="form-control" accept=".jpg,.jpeg,.png" />
+    <span class="text-danger">@Html.ValidationMessage("photo")</span>
+</div>

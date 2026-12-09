@@ -1,0 +1,30 @@
+# Build нәтижелері
+bin/
+obj/
+
+# Publish нәтижесі
+publish/
+*.publish.zip
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Құпия файлдар (нақты мәндер репозиторийге түспейді)
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+.env
+
+# Пайдаланушы жүктеген файлдар (бума өзі қалады)
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep
+
+# Журналдар және уақытша файлдар
+logs/
+*.log
+*.tmp

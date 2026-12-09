@@ -1,0 +1,21 @@
+@model Student
+@{
+    ViewData["Title"] = "Студентті жою";
+}
+
+<h1>Студентті жою</h1>
+<p class="text-danger">Осы жазбаны жойғыңыз келетініне сенімдісіз бе?</p>
+
+<dl class="row">
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.FullName)</dt>
+    <dd class="col-sm-10">@Model.FullName</dd>
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Major)</dt>
+    <dd class="col-sm-10">@Model.Major</dd>
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Course)</dt>
+    <dd class="col-sm-10">@Model.Course</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Иә, жою</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Болдырмау</a>
+</form>

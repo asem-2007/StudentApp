@@ -1,0 +1,82 @@
+@model StudentListViewModel
+@{
+    ViewData["Title"] = "Студенттер";
+}
+
+<h1>Студенттер</h1>
+
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Аты немесе мамандығы" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Іздеу</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Тазарту</a>
+    </div>
+</form>
+
+@if (User.IsInRole("Admin"))
+{
+    <p><a asp-action="Create" class="btn btn-success">Жаңа студент қосу</a></p>
+}
+
+@if (!Model.Items.Any())
+{
+    <div class="alert alert-info">Жазба табылмады.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Сурет</th>
+                <th>Аты-жөні</th>
+                <th>Мамандық</th>
+                <th>Курс</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model.Items)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(s.PhotoPath))
+                    {
+                        <img src="~/uploads/@s.PhotoPath" alt="Сурет" width="48" height="48" class="rounded-circle object-fit-cover" />
+                    }
+                </td>
+                <td>@s.FullName</td>
+                <td>@s.Major</td>
+                <td>@s.Course</td>
+                <td class="text-end">
+                    <a asp-action="Details" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">Толығырақ</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-warning">Өзгерту</a>
+                        <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-sm btn-outline-danger">Жою</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <nav aria-label="Беттер">
+        <ul class="pagination">
+            <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@(Model.Page - 1)">Алдыңғы</a>
+            </li>
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@(Model.Page + 1)">Келесі</a>
+            </li>
+        </ul>
+        <p class="text-muted">Барлығы: @Model.TotalCount</p>
+    </nav>
+}
